@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta >
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Martha Cuervo-Caveiro | Coldwell Banker Realty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a1628;--navy2:#111f3a;--gold:#c9a84c;--gold2:#e8c96d;--white:#ffffff;--light:#f4f6fa;--gray:#b0bfd4;--cb-blue:#003DA5}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(0.88);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.stagger-children>*{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+.stagger-children.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:0.05s}
+.stagger-children.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:0.18s}
+.stagger-children.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:0.31s}
+.stagger-children.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:0.44s}
+.stagger-children.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:0.57s}
+.stagger-children.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:0.70s}
+header{position:fixed;top:0;width:100%;z-index:999;background:transparent;border-bottom:1px solid transparent;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;transition:background .4s,border-color .4s,height .4s,backdrop-filter .4s,box-shadow .4s}
+header.scrolled{background:rgba(10,22,40,0.85);border-bottom:1px solid rgba(201,168,76,0.25);height:64px;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 4px 32px rgba(0,0,0,0.3)}
+.header-logos{display:flex;align-items:center;gap:16px}
+.cb-logo-wrap img{height:54px;width:auto;max-width:220px;object-fit:contain;filter:brightness(0) invert(1)}
+.divider-line{width:1px;height:40px;background:rgba(201,168,76,0.45)}
+.agent-name-header{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--white);line-height:1.2}
+.agent-title-header{font-size:11px;color:var(--gold2);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:rgba(255,255,255,0.92);text-decoration:none;font-size:13px;font-weight:500;transition:.2s;position:relative}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:9px 20px;border-radius:4px;font-weight:700!important;font-size:13px!important;transition:all .25s!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--gold2)!important;transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,18,34,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:0;z-index:1000}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:rgba(255,255,255,0.9);text-decoration:none;font-size:22px;font-weight:500;font-family:'Playfair Display',serif;padding:18px 0;width:100%;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);transition:color .2s}
+.mobile-nav a:hover{color:var(--gold2)}
+.mobile-nav a:last-child{border:none;margin-top:20px;background:var(--gold);color:var(--navy)!important;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;border-radius:4px;padding:16px 40px;width:auto}
+.mobile-nav-close{position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;padding:8px;z-index:1002;display:flex;flex-direction:column;gap:5px}
+.mobile-nav-close span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px}
+.mobile-nav-close span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mobile-nav-close span:nth-child(2){transform:translateY(-7px) rotate(-45deg)}
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-video-wrap{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+.hero-video-wrap iframe{position:absolute;left:50%;top:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:none;pointer-events:none}
+.hero-video-cover{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:1;background:linear-gradient(to bottom,transparent 0%,var(--navy) 100%);pointer-events:none}
+.hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(135deg,rgba(10,22,40,0.9) 0%,rgba(10,22,40,0.6) 60%,rgba(10,22,40,0.35) 100%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:140px;background:linear-gradient(transparent,var(--navy));z-index:3}
+.hero-content{max-width:680px;padding:160px 80px 80px;position:relative;z-index:4}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.18);border:1px solid rgba(201,168,76,0.5);padding:6px 16px;border-radius:20px;margin-bottom:24px;animation:fadeDown .8s .3s both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge span{font-size:11px;letter-spacing:2px;color:var(--gold2);text-transform:uppercase;font-weight:600}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.15;margin-bottom:20px;color:var(--white);animation:fadeUp .9s .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{font-size:clamp(15px,2.2vw,17px);color:rgba(255,255,255,0.88);line-height:1.7;margin-bottom:36px;max-width:500px;animation:fadeUp .9s .7s both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .9s both}
+.btn-primary{background:var(--gold);color:var(--navy);padding:14px 28px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:0.5px;transition:all .25s;display:inline-block}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(201,168,76,0.45);background:var(--gold2)}
+.btn-secondary{border:2px solid rgba(201,168,76,0.7);color:var(--white);padding:14px 28px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;transition:all .25s;display:inline-block}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(201,168,76,0.1);transform:translateY(-3px)}
+.search-section{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);padding:44px 80px;border-bottom:1px solid rgba(201,168,76,0.12);position:relative}
+.search-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(201,168,76,0.07) 0%,transparent 70%);pointer-events:none}
+.search-heading{text-align:center;margin-bottom:24px}
+.search-heading p{font-size:12px;letter-spacing:3px;color:var(--gold2);text-transform:uppercase;font-weight:600}
+.search-heading h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,30px);color:var(--white);font-weight:700;margin-top:6px}
+.search-outer{max-width:920px;margin:0 auto;position:relative}
+.search-outer::before{content:'';position:absolute;inset:-1px;border-radius:10px;background:linear-gradient(90deg,rgba(201,168,76,0.6),rgba(201,168,76,0.15),rgba(201,168,76,0.6));z-index:0;animation:borderGlow 3s ease-in-out infinite}
+@keyframes borderGlow{0%,100%{opacity:0.6}50%{opacity:1}}
+.search-wrap{position:relative;z-index:1;display:flex;background:rgba(10,22,40,0.95);border-radius:9px;overflow:hidden}
+.search-icon{display:flex;align-items:center;padding:0 16px;color:var(--gold);font-size:18px;flex-shrink:0;border-right:1px solid rgba(201,168,76,0.15)}
+.search-wrap input{flex:1;background:transparent;border:none;outline:none;padding:16px 16px;color:var(--white);font-size:14px;min-width:0;font-family:'Inter',sans-serif}
+.search-wrap input::placeholder{color:rgba(176,191,212,0.7)}
+.search-filters{display:flex;align-items:center;border-left:1px solid rgba(201,168,76,0.15)}
+.search-wrap select{background:transparent;border:none;border-left:1px solid rgba(201,168,76,0.12);color:rgba(255,255,255,0.88);padding:0 14px;font-size:12px;outline:none;cursor:pointer;height:100%;font-weight:500;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e8c96d'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.search-wrap select option{background:#0a1628;color:var(--white)}
+.search-btn{background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);border:none;padding:0 28px;color:var(--navy);font-weight:800;font-size:12px;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s;white-space:nowrap;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.search-btn:hover{box-shadow:0 0 24px rgba(201,168,76,0.5)}
+.search-tags{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.search-tag{font-size:12px;color:rgba(255,255,255,0.75);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .25s;background:rgba(255,255,255,0.04)}
+.search-tag:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,168,76,0.08)}
+section{padding:80px 80px}
+.sec-label{font-size:11px;letter-spacing:3px;color:var(--gold2);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,40px);font-weight:700;color:var(--white);margin-bottom:14px;line-height:1.2}
+.sec-sub{font-size:15px;color:rgba(255,255,255,0.78);max-width:540px;line-height:1.7}
+.section-line{display:block;width:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin-bottom:6px;transition:width 1s ease}
+.section-line.visible{width:80px}
+.services{background:var(--navy2)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.svc-card{background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:28px 22px;transition:all .35s;cursor:pointer;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%,transparent 60%);opacity:0;transition:opacity .35s}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.svc-icon{font-size:30px;margin-bottom:14px;display:block}
+.svc-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--white);margin-bottom:10px}
+.svc-card p{font-size:14px;color:rgba(255,255,255,0.78);line-height:1.65}
+.comm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.comm-card{position:relative;border-radius:8px;overflow:hidden;height:230px;cursor:pointer}
+.comm-card::after{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:8px;transition:border-color .35s}
+.comm-card:hover::after{border-color:rgba(201,168,76,0.6)}
+.comm-card img{width:100%;height:100%;object-fit:cover;transition:transform .55s;display:block}
+.comm-card:hover img{transform:scale(1.1)}
+.comm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,0.95) 0%,rgba(10,22,40,0.15) 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.comm-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);text-shadow:0 2px 8px rgba(0,0,0,0.8);transition:transform .35s}
+.comm-card:hover .comm-name{transform:translateY(-4px)}
+.comm-count{font-size:13px;color:var(--gold2);margin-top:5px;font-weight:600}
+.listings{background:var(--navy2)}
+.listings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+.listing-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;overflow:hidden;transition:all .35s;cursor:pointer}
+.listing-card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 24px 48px rgba(0,0,0,0.4)}
+.listing-img{width:100%;height:185px;object-fit:cover;display:block;transition:transform .5s}
+.listing-card:hover .listing-img{transform:scale(1.06)}
+.listing-info{padding:14px}
+.listing-price{font-family:'Playfair Display',serif;font-size:19px;color:var(--gold2);font-weight:700}
+.listing-addr{font-size:13px;color:var(--white);margin:6px 0 4px;font-weight:500}
+.listing-meta{font-size:12px;color:rgba(255,255,255,0.72)}
+.listing-tag{display:inline-block;font-size:10px;letter-spacing:1px;background:rgba(201,168,76,0.18);color:var(--gold2);padding:3px 9px;border-radius:3px;margin-bottom:8px;text-transform:uppercase;font-weight:600}
+.view-all-wrap{text-align:center;margin-top:44px}
+.btn-outline{display:inline-block;border:2px solid var(--gold);color:var(--gold);padding:13px 38px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;transition:all .25s;position:relative;overflow:hidden}
+.btn-outline::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:0}
+.btn-outline span{position:relative;z-index:1}
+.btn-outline:hover{color:var(--navy)}
+.btn-outline:hover::before{transform:scaleX(1)}
+.about-section{background:var(--navy);padding:80px 80px;overflow:hidden}
+.about-wrap{display:grid;grid-template-columns:380px 1fr;gap:80px;align-items:start;max-width:1200px;margin:0 auto}
+.about-img-wrap{position:relative;flex-shrink:0}
+.about-img-frame{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(201,168,76,0.2);background:linear-gradient(135deg,var(--gold) 0%,rgba(201,168,76,0.2) 50%,var(--gold) 100%);padding:2px}
+.about-img-inner{border-radius:10px;overflow:hidden;background:var(--navy2);height:520px;width:100%}
+.about-img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.97) contrast(1.04);transition:transform .6s}
+.about-img-frame:hover .about-img{transform:scale(1.03)}
+.about-badge{position:absolute;bottom:28px;right:-22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--navy);padding:20px 24px;border-radius:10px;text-align:center;box-shadow:0 12px 32px rgba(201,168,76,0.4);z-index:2;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.about-badge .num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;display:block;line-height:1}
+.about-badge .lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.4;margin-top:4px;display:block}
+.about-award{position:absolute;top:24px;left:-22px;background:var(--navy2);border:1px solid rgba(201,168,76,0.4);color:var(--gold2);padding:12px 18px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:2;text-align:center}
+.about-award span{display:block;font-size:18px;margin-bottom:4px}
+.about-text{position:relative}
+.about-text::before{content:'';position:absolute;top:0;left:-40px;width:2px;height:80px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.about-text .sec-title{font-size:clamp(28px,3.5vw,48px);margin-bottom:6px}
+.agent-tagline{font-size:16px;color:var(--gold2);font-style:italic;font-family:'Playfair Display',serif;margin-bottom:24px}
+.about-credentials{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+.cred-tag{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);color:var(--gold2);font-size:11px;padding:6px 14px;border-radius:4px;font-weight:600}
+.about-text p{font-size:15px;color:rgba(255,255,255,0.85);line-height:1.85;margin-bottom:16px}
+.contact-row{display:flex;gap:14px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.contact-row a{color:rgba(255,255,255,0.88);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:8px;transition:all .25s;padding:10px 16px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05)}
+.contact-row a:hover{color:var(--gold2);border-color:rgba(201,168,76,0.4)}
+.specialties-row{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+.spec-item{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,0.85)}
+.spec-item::before{content:'✦';color:var(--gold2);font-size:10px}
+.testimonials{background:var(--navy2);text-align:center}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.testi-card{background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:8px;padding:28px 24px;text-align:left;transition:all .35s;position:relative;overflow:hidden}
+.testi-card::before{content:'\275D';position:absolute;top:10px;right:18px;font-size:80px;color:rgba(201,168,76,0.08);font-family:'Playfair Display',serif;line-height:1}
+.testi-card:hover{border-color:rgba(201,168,76,0.5);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.stars{color:var(--gold2);font-size:15px;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.8;font-style:italic;margin-bottom:18px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,0.3)}
+.testi-name{font-size:14px;font-weight:600;color:var(--white)}
+.testi-loc{font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px}
+.contact-section{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);text-align:center}
+.contact-section .sec-title,.contact-section .sec-sub{margin-left:auto;margin-right:auto}
+.contact-section .sec-sub{margin-bottom:44px}
+.contact-form{max-width:660px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-full{grid-column:1/-1}
+.contact-form input,.contact-form textarea,.contact-form select{background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.3);border-radius:4px;padding:13px 16px;color:var(--white);font-size:14px;font-family:'Inter',sans-serif;outline:none;width:100%;transition:all .25s}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(176,191,212,0.7)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.contact-form textarea{resize:vertical;min-height:110px}
+.contact-form select{color:rgba(255,255,255,0.8)}
+.contact-form select option{background:var(--navy2)}
+.btn-submit{width:100%;background:var(--gold);border:none;padding:15px;color:var(--navy);font-weight:700;font-size:15px;border-radius:4px;cursor:pointer;transition:all .25s;font-family:'Inter',sans-serif}
+.btn-submit:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.4)}
+footer{background:var(--navy);border-top:1px solid rgba(201,168,76,0.15);padding:48px 80px 32px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:36px}
+.footer-brand-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin-bottom:4px}
+.footer-brand-sub{font-size:11px;color:var(--gold2);letter-spacing:1.5px;text-transform:uppercase}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.72);line-height:1.7;margin-top:12px;max-width:250px}
+.footer-col h4{font-size:11px;letter-spacing:2px;color:var(--gold2);text-transform:uppercase;margin-bottom:18px;font-weight:600}
+.footer-col a{display:block;color:rgba(255,255,255,0.72);text-decoration:none;font-size:13px;margin-bottom:9px;transition:all .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.5)}
+.cb-compliance{background:#001432;border-top:2px solid var(--cb-blue);padding:14px 80px;text-align:center}
+.compliance-text{font-size:10px;color:rgba(255,255,255,0.5);line-height:1.9;max-width:900px;margin:0 auto}
+.equal-housing{background:#000e22;padding:12px 80px;display:flex;align-items:center;justify-content:center;gap:10px}
+.equal-housing-icon{width:22px;height:22px;flex-shrink:0;opacity:0.5}
+.equal-housing p{font-size:10px;color:rgba(255,255,255,0.4)}
+@media(max-width:1024px){header{padding:0 32px}.hero-content{padding:140px 48px 80px}section{padding:70px 48px}.search-section{padding:44px 48px}.about-section{padding:70px 48px}.services-grid{grid-template-columns:repeat(2,1fr)}.comm-grid{grid-template-columns:repeat(2,1fr)}.listings-grid{grid-template-columns:repeat(2,1fr)}.testi-grid{grid-template-columns:repeat(2,1fr)}.about-wrap{grid-template-columns:1fr;gap:60px;max-width:600px}.about-img-wrap{max-width:380px;margin:0 auto}.about-img-inner{height:480px}.about-badge{right:12px}.about-text::before{display:none}.footer-top{grid-template-columns:1fr 1fr;gap:32px}footer{padding:44px 48px 28px}.cb-compliance,.equal-housing{padding:14px 48px}}
+@media(max-width:768px){header{padding:0 20px;height:64px}header.scrolled{height:60px}.cb-logo-wrap img{height:42px}.divider-line{height:32px}.agent-name-header{font-size:15px}.agent-title-header{font-size:9px}nav{display:none}.hamburger{display:flex}.hero-content{padding:110px 20px 80px}.hero h1{font-size:clamp(28px,7vw,40px)}.hero p{font-size:15px}.hero-btns{flex-direction:column;gap:12px}.hero-btns a{text-align:center}.btn-primary,.btn-secondary{padding:14px 24px;font-size:14px}.search-section{padding:36px 20px}.search-wrap{flex-direction:column;border-radius:8px}.search-icon{padding:14px 16px;border-right:none;border-bottom:1px solid rgba(201,168,76,0.15)}.search-wrap input{padding:14px 16px;font-size:14px}.search-filters{flex-direction:column;border-left:none;border-top:1px solid rgba(201,168,76,0.15)}.search-wrap select{width:100%;height:48px;border-left:none;border-bottom:1px solid rgba(201,168,76,0.12);padding:0 16px;padding-right:32px}.search-wrap select:last-of-type{border-bottom:none}.search-btn{width:100%;height:52px;justify-content:center;font-size:13px}section{padding:56px 20px}.about-section{padding:56px 20px}.sec-title{font-size:clamp(22px,6vw,32px)}.services-grid{grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}.svc-card{padding:20px 16px}.comm-grid{grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.comm-card{height:160px}.listings-grid{grid-template-columns:1fr;gap:18px;margin-top:32px}.listing-img{height:220px}.about-wrap{grid-template-columns:1fr;gap:40px}.about-img-wrap{max-width:100%}.about-img-inner{height:420px}.about-img{object-position:center 10%}.about-badge{right:16px;bottom:16px;padding:14px 18px}.about-badge .num{font-size:28px}.about-award{left:16px;top:16px}.about-text::before{display:none}.contact-row{flex-direction:column;align-items:stretch}.contact-row a{justify-content:center}.testi-grid{grid-template-columns:1fr;gap:16px;margin-top:32px}.contact-form{grid-template-columns:1fr;gap:12px}.form-full{grid-column:1}.footer-top{grid-template-columns:1fr;gap:28px}footer{padding:40px 20px 28px}.footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}.cb-compliance{padding:14px 20px}.equal-housing{padding:12px 20px}.svc-card:hover,.listing-card:hover,.testi-card:hover,.comm-card:hover img{transform:none}}
+@media(max-width:480px){.services-grid{grid-template-columns:1fr}.comm-grid{grid-template-columns:1fr}.comm-card{height:200px}.divider-line{display:none}.about-img-inner{height:380px}}
+</style>
+</head>
+<body>
+<header id="mainHeader">
+  <div class="header-logos">
+    <div class="cb-logo-wrap"><img decoding="async" src="https://webhulks.com/wp-content/uploads/2026/05/Untitled-design-e1778552681433.png" alt="Coldwell Banker Realty"></div>
+    <div class="divider-line"></div>
+    <div><div class="agent-name-header">Martha Cuervo-Caveiro</div><div class="agent-title-header">Sales Associate</div></div>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#communities">Communities</a>
+    <a href="#listings">Listings</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Connect Now</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()"><span></span><span></span></button>
+  <a href="#services" onclick="toggleMobileNav()">Services</a>
+  <a href="#communities" onclick="toggleMobileNav()">Communities</a>
+  <a href="#listings" onclick="toggleMobileNav()">Listings</a>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#contact" class="nav-cta" onclick="toggleMobileNav()">Connect Now</a>
+</div>
+<section class="hero">
+  <div class="hero-video-wrap"><iframe src="https://www.youtube.com/embed/wDBzSHyfpzA?autoplay=1&mute=1&controls=0&loop=1&playlist=wDBzSHyfpzA&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media"></iframe></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-video-cover"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>Excellence in Miami Real Estate</span></div>
+    <h1>Your Trusted Guide to <em>Miami's Finest</em> Properties</h1>
+    <p>Dedicated service, deep local knowledge, and genuine commitment to helping you buy or sell with confidence in Miami's most sought-after neighborhoods.</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn-primary">View Curated Listings</a>
+      <a href="#contact" class="btn-secondary">Personal Consultation</a>
+    </div>
+  </div>
+</section>
+<div class="search-section">
+  <div class="search-heading"><p>Exclusive Access</p><h2>Find Your Perfect Miami Home</h2></div>
+  <div class="search-outer">
+    <div class="search-wrap">
+      <div class="search-icon">🔍</div>
+      <input type="text" placeholder="Search by Neighborhood, Zip, or Address...">
+      <div class="search-filters">
+        <select><option>Price Range</option><option>Under $500K</option><option>$500K - $1M</option><option>$1M - $3M</option><option>$3M+</option></select>
+        <select><option>Property Type</option><option>Luxury Home</option><option>Condo</option><option>Single Family</option><option>New Construction</option></select>
+      </div>
+      <button class="search-btn">Find Homes</button>
+    </div>
+  </div>
+  <div class="search-tags"><span class="search-tag">Miami Beach</span>
+    <span class="search-tag">Brickell</span>
+    <span class="search-tag">Coral Gables</span>
+    <span class="search-tag">Coconut Grove</span>
+    <span class="search-tag">Sunny Isles</span></div>
+</div>
+<section id="services" class="services">
+  <span class="section-line reveal"></span>
+  <div class="sec-label reveal">Strategic Excellence</div>
+  <h2 class="sec-title reveal">Comprehensive Solutions</h2>
+  <p class="sec-sub reveal">A full-service approach to Miami real estate, combining market insight with genuine care for every client's goals.</p>
+  <div class="services-grid">
+    <div class="svc-card reveal"><span class="svc-icon">📈</span><h3>Seller Strategy</h3><p>Tailored marketing plans designed to maximize your property's visibility and get you the best possible outcome in today's Miami, FL market.</p></div>
+    <div class="svc-card reveal"><span class="svc-icon">🧭</span><h3>Buyer Advisory</h3><p>From the first showing to closing day, expert guidance and sharp negotiation to help you find and secure the right home at the right price.</p></div>
+    <div class="svc-card reveal"><span class="svc-icon">💎</span><h3>Luxury Portfolio</h3><p>Access to Miami, FL's most prestigious properties and off-market opportunities across the area's top neighborhoods.</p></div>
+    <div class="svc-card reveal"><span class="svc-icon">🏘️</span><h3>Relocation</h3><p>A smooth, stress-free transition for those moving to or within Miami, FL, with hands-on support every step of the way.</p></div>
+  </div>
+</section>
+<section id="communities">
+  <span class="section-line reveal"></span>
+  <div class="sec-label reveal">Local Knowledge</div>
+  <h2 class="sec-title reveal">Premier Miami Communities</h2>
+  <p class="sec-sub reveal">Explore the lifestyle, character, and real estate opportunities across Miami's most desirable neighborhoods.</p>
+  <div class="comm-grid">
+    <div class="comm-card reveal-scale"><img decoding="async" src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=600&q=80" alt="Miami Beach"><div class="comm-overlay"><div class="comm-name">Miami Beach</div><div class="comm-count">56 Listings</div></div></div>
+    <div class="comm-card reveal-scale"><img decoding="async" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Brickell"><div class="comm-overlay"><div class="comm-name">Brickell</div><div class="comm-count">34 Listings</div></div></div>
+    <div class="comm-card reveal-scale"><img decoding="async" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Coral Gables"><div class="comm-overlay"><div class="comm-name">Coral Gables</div><div class="comm-count">28 Listings</div></div></div>
+    <div class="comm-card reveal-scale"><img decoding="async" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Sunny Isles Beach"><div class="comm-overlay"><div class="comm-name">Sunny Isles Beach</div><div class="comm-count">22 Listings</div></div></div></div>
+</section>
+<section id="listings" class="listings">
+  <span class="section-line reveal"></span>
+  <div class="sec-label reveal">Current Portfolio</div>
+  <h2 class="sec-title reveal">Featured Properties</h2>
+  <p class="sec-sub reveal">A selection of standout properties representing the best of Miami's luxury real estate market.</p>
+  <div class="listings-grid">
+    <div class="listing-card reveal"><img decoding="async" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=500&q=80" alt="Home" class="listing-img"><div class="listing-info"><span class="listing-tag">New Listing</span><div class="listing-price">$3,750,000</div><div class="listing-addr">1200 Brickell Bay Dr, Miami</div><div class="listing-meta">4 Beds | 5 Baths | 4,200 Sq Ft</div></div></div>
+    <div class="listing-card reveal"><img decoding="async" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=500&q=80" alt="Home" class="listing-img"><div class="listing-info"><span class="listing-tag">Waterfront</span><div class="listing-price">$5,900,000</div><div class="listing-addr">47 Palm Ave, Miami Beach</div><div class="listing-meta">5 Beds | 6 Baths | 5,800 Sq Ft</div></div></div>
+    <div class="listing-card reveal"><img decoding="async" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="Home" class="listing-img"><div class="listing-info"><span class="listing-tag">Penthouse</span><div class="listing-price">$2,850,000</div><div class="listing-addr">1000 Biscayne Blvd #5501</div><div class="listing-meta">3 Beds | 3.5 Baths | 2,900 Sq Ft</div></div></div>
+    <div class="listing-card reveal"><img decoding="async" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=80" alt="Home" class="listing-img"><div class="listing-info"><span class="listing-tag">Sold</span><div class="listing-price">$1,650,000</div><div class="listing-addr">325 Hardee Rd, Coral Gables</div><div class="listing-meta">4 Beds | 3 Baths | 3,100 Sq Ft</div></div></div></div>
+  <div class="view-all-wrap"><a href="#" class="btn-outline"><span>View Full Inventory</span></a></div>
+</section>
+<section id="about" class="about-section">
+  <div class="about-wrap">
+    <div class="about-img-wrap reveal-left">
+      <div class="about-img-frame"><div class="about-img-inner"><img decoding="async" src="https://images.cloud.realogyprod.com/agents/CBR/P00200000FSk10OCUnvBSDcOccNURGLsU2PbyH2l/P01600000FR3pfEPvRx5HExUCGf0SaR6wgJorbKh.jpg?format=webp&quality=75&width=350" alt="Martha Cuervo-Caveiro" class="about-img"></div></div>
+      <div class="about-award"><span>🏆</span> Top Producer</div>
+      <div class="about-badge"><span class="num">3+</span><span class="lbl">Years in<br>Real Estate</span></div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-line"></span>
+      <div class="sec-label">Trusted Advisor</div>
+      <h2 class="sec-title">Martha Cuervo-Caveiro</h2>
+      <p class="agent-tagline">Sales Associate | Coldwell Banker Realty</p>
+      <div class="about-credentials"><div class="cred-tag">License #: SL659698</div><div class="cred-tag">Sales Associate</div></div>
+      <p>Affiliations and Marketing Edge Member - National Association of Realtors Member - Florida Association of Realtors Member - Realtor Association of Greater Miami and the Beaches (RAMB) Market Dominance eMarketing Advantage HomeBase InTouch Technology Statewide Advertising Reach Global Brand Awareness Market Expertise Sterling Awards Top 30 In sales in Coral Gables Coldwell Banker's Internet Marketing Advantage Marketing effectively is one of the greatest challenges sellers face. We offer you the seller with the the resources and marketing expertise of the industry leader to provide you with the best exposure. Imagine the possibilities when the internet works for you: Floridamoves.com ColdwellBanker.com Realtor.com OpenHouse.com Fl.living.net coldwellbankerluxury.com Google Home Search Trulia.com Herald.com Zillow.com Martha, a Realtor You Can Trust Coldwell Banker and Martha offer you honesty,knowledge,experience, negotiating power and, dedication with the integrity and high standard of service you deserve, weather you are selling or buying your home. Martha, a clear choice... Coldwell Banker and Martha working together to provide you with the results you expect. Customize your Search and get result immediately Please visit my website at www.SoldbyMartha.sef.mlxchange.com or Floridamoves.com/martha.caveiro and customize your personal search to find all available listing with pictures immediately. Just click on the SEARCH tab and insert your requirements. Please feel free to contact me directly (305) 753-2831 for any assistance.. Search for homes Internationaly http://www.findire.com</p>
+      <div class="specialties-row"><div class="spec-item">Luxury Residences</div>
+        <div class="spec-item">Waterfront Properties</div>
+        <div class="spec-item">Property Management</div>
+        <div class="spec-item">Investment Strategy</div></div>
+      <div class="contact-row"><a href="tel:3057532831"><span>📞</span> (305) 753-2831</a></div>
+    </div>
+  </div>
+</section>
+<section class="testimonials">
+  <span class="section-line reveal" style="margin:0 auto"></span>
+  <div class="sec-label reveal">Client Success</div>
+  <h2 class="sec-title reveal">Testimonials</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">"Martha made the whole process so easy. She really listened to what we wanted and found us a home that checked every single box. Couldn't be happier."</p><div class="testi-author"><img decoding="async" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="testi-avatar"><div><div class="testi-name">Carlos Mendez</div><div class="testi-loc">Miami Beach</div></div></div></div>
+    <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">"We listed our property with Martha and had multiple offers within a week. Her marketing approach and local knowledge are second to none."</p><div class="testi-author"><img decoding="async" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="testi-avatar"><div><div class="testi-name">Jennifer Park</div><div class="testi-loc">Brickell, Miami</div></div></div></div>
+    <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">"Moving from out of state was intimidating but Martha guided us through everything. She genuinely cared about finding us the right fit, not just closing a deal."</p><div class="testi-author"><img decoding="async" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Client" class="testi-avatar"><div><div class="testi-name">David Torres</div><div class="testi-loc">Coral Gables</div></div></div></div></div>
+</section>
+<section id="contact" class="contact-section">
+  <div class="sec-label reveal">Start Your Journey</div>
+  <h2 class="sec-title reveal">Connect with Martha</h2>
+  <p class="sec-sub reveal">Reach out to buy, sell, or request a complimentary market evaluation of your Miami, FL property.</p>
+  <form class="contact-form stagger-children">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number">
+    <select><option>Interest In...</option><option>Buying a Property</option><option>Selling My Home</option><option>Market Evaluation</option><option>Relocation</option></select>
+    <textarea placeholder="Your Message" class="form-full"></textarea>
+    <div class="form-full"><button type="submit" class="btn-submit">Send Message</button></div>
+  </form>
+</section>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><div class="footer-brand-name">Martha Cuervo-Caveiro</div><div class="footer-brand-sub">Sales Associate</div><p>Committed to delivering exceptional real estate experiences across Miami, FL's most sought-after neighborhoods with integrity and care.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#services">Services</a><a href="#communities">Communities</a><a href="#listings">Active Listings</a><a href="#about">About Me</a></div>
+    <div class="footer-col"><h4>Contact Info</h4><a href="tel:3057532831">(305) 753-2831</a>
+      <a href="#">License #: SL659698</a></div>
+    <div class="footer-col"><h4>Office</h4><a href="#">Coldwell Banker Realty</a><a href="#">South Florida Offices</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Martha Cuervo-Caveiro | Coldwell Banker Realty. All rights reserved.</p><div style="display:flex;gap:16px"><a href="#" style="color:rgba(255,255,255,0.4);font-size:12px;text-decoration:none">Privacy Policy</a><a href="#" style="color:rgba(255,255,255,0.4);font-size:12px;text-decoration:none">Terms of Service</a></div></div>
+</footer>
+<div class="cb-compliance"><div class="compliance-text"><p>Affiliated real estate agents are independent contractor sales associates, not employees. &copy; 2024 Coldwell Banker. All Rights Reserved. Coldwell Banker and the Coldwell Banker logos are trademarks of Coldwell Banker Real Estate LLC. The Coldwell Banker&reg; System is comprised of company owned offices which are owned by a subsidiary of Anywhere Advisors LLC and franchised offices which are independently owned and operated. The Coldwell Banker System fully supports the principles of the Fair Housing Act and the Equal Opportunity Act.</p></div></div>
+<div class="equal-housing"><svg class="equal-housing-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="2" stroke="white" stroke-width="1.5"/><path d="M20 8L6 20H10V32H18V24H22V32H30V20H34L20 8Z" fill="white"/><rect x="8" y="26" width="24" height="2" rx="1" fill="white"/><rect x="8" y="30" width="24" height="2" rx="1" fill="white"/></svg><p>EQUAL HOUSING OPPORTUNITY</p></div>
+<script>
+(function(){
+  window.addEventListener('scroll',function(){document.getElementById('mainHeader').classList.toggle('scrolled',window.scrollY>50)});
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger-children,.section-line').forEach(function(el){obs.observe(el)});
+})();
+function toggleMobileNav(){var nav=document.getElementById('mobileNav');var ham=document.getElementById('hamburger');nav.classList.toggle('open');ham.classList.toggle('open');document.body.style.overflow=nav.classList.contains('open')?'hidden':''}
+</script>
+</body>
+</html>
